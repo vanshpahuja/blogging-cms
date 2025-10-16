@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogging Platform CMS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>My Simple CMS</h1>
+    </header>
+
+    <main>
+        <section class="card editor-section">
+            <h2>Create/Edit Post</h2>
+            <input type="text" id="post-title" placeholder="Post Title">
+            <textarea id="post-content" rows="10" placeholder="Write your post content here..."></textarea>
+            <input type="text" id="post-category" placeholder="Category (e.g., Tech, Food, Life)">
+            <button onclick="publishPost()">Publish Post (Linked List 🔗)</button>
+            <button onclick="saveDraft()">Save Draft (Stack 💾)</button>
+        </section>
+
+        <section class="content-section">
+            
+            <div class="card comments-queue-section">
+                <h2>Pending Comments (Queue ⏳)</h2>
+                <button onclick="approveNextComment()">Approve Next Comment (Dequeue)</button>
+                <ul id="pending-comments-list">
+                    </ul>
+            </div>
+
+            <div class="card post-feed-section">
+                <h2>Published Posts</h2>
+                <div class="filter-controls">
+                    <input type="text" id="filter-category" placeholder="Filter by Category...">
+                    <button onclick="filterPosts()">Search Posts</button>
+                    <button onclick="renderPosts()">Show All</button>
+                </div>
+                <div id="post-feed">
+                    </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
